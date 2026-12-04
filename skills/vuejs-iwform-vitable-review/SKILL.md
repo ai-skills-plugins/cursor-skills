@@ -26,6 +26,7 @@ RULES:
 ## IwForm
 
 - Use `IwFormConfigParam` type with `formGroups` array
+- Hold form configs (`IwFormConfigParam`, `IwFormUploaderConfig`) in `shallowRef`, not `ref`, unless nested fields are mutated in place: `ref` deep-unwraps their vue-tippy tooltip types, which vue-tsc can reject where the plain type is expected
 - Prefer composables pattern: return `getForm(formData?)` function handling create/edit modes
 - Form groups: use `showDivider`, `foldable`, `css` (e.g., `appFormGridColumnTwo`)
 - Form inputs: always `type` and `name`; use `disabled`, `isVisible`, `visibleOnData` for conditional logic
