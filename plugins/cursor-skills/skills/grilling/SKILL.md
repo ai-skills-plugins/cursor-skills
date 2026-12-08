@@ -7,6 +7,7 @@ disable-model-invocation: true
 - Cover every design-branch decision; settle blocking dependencies before dependents.
 - Codebase-discoverable facts: look up; do not ask. Decisions stay the user's: pose and wait.
 - No pre-grill. No simple-batch confirm.
+- When writing the plan (questions, locks, final understanding): no jargon; plain words; short; one human talking to another. Say what you mean so a smart non-specialist gets it in one pass.
 - One-shot soundness (Grok 4.7 High Fast): single call, whole decision set. Input = decisions + brief context/constraints. Output package:
   - default locks: obvious picks seed locked-understanding (`decision — one-line rationale`); no user turn
   - open: recommended + reasons + `option — why not selected` alts each

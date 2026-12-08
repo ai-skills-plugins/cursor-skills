@@ -47,7 +47,9 @@ plans/
 projects/
 plugins/cursor-skills/skills/agents-sdk/
 skills-cursor/canvas
-plugins/cache
+plugins/cache/
+plugins/local/caveman/
+plugins/marketplaces/
 .sync-manifest.json
 plugins/cursor-skills/skills/cloudflare*
 plugins/cursor-skills/skills/durable-objects
@@ -66,3 +68,4 @@ pstack-models.mdc
 # Marketplace manifest (Import Marketplace)
 !.cursor-plugin/
 !.cursor-plugin/**
+skills/sysref-staging-ssh/
