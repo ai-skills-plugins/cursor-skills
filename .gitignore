@@ -68,4 +68,4 @@ pstack-models.mdc
 # Marketplace manifest (Import Marketplace)
 !.cursor-plugin/
 !.cursor-plugin/**
-skills/sysref-staging-ssh/
+plugins/cursor-skills/skills/sysref-staging-ssh/
