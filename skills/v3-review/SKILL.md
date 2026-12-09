@@ -82,6 +82,8 @@ Apply recommended fixes. One commit per fix; next only after prior succeeds. Sub
 
 ## Delegate (do not duplicate specialty)
 
-- Logic bugs / missing error handling / typos / unhandled edges; encode/normalise **persist** paths -> `/review-bugbot` (pre-push).
-- Auth/login, DB queries, new third-party deps, secrets, injection, broken authz -> `/review-security` (optional threat-model).
+Local only — do **not** spawn Bugbot / Security Review cloud agents (they bill). Cloud runs stay in this skill’s normal review.
+
+- Logic bugs / missing error handling / typos / unhandled edges; encode/normalise **persist** paths -> `/review-bugbot` (local, pre-push).
+- Auth/login, DB queries, new third-party deps, secrets, injection, broken authz -> `/review-security` (local; optional threat-model).
 - Architecture / business fit / conventions / smells / multi-repo submodule -> stay here.
