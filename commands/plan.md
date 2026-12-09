@@ -1,19 +1,24 @@
 ---
-description: Refine user prompt and generate an implementation plan saved to ai-agent/implementations.
+description: Refine prompt; write active plan to ai-agent/plans or deferred lock to ai-agent/future-plans.
 disable-model-invocation: true
 ---
-- Investigate request: current state + requirements.
-- **MANDATORY FIRST:** Clarify missing/ambiguous details. One question at a time; wait for answer. Prefer single-select radio options + `Other`.
-- Create plan only after all critical clarifications resolved. Use standard `implementation_plan.md` artifact.
-- Checkpoints: one complete feature each = one action goal (route + Action + tests) per `docs/architecture.md` atomic-commit discipline. No unrelated actions in one checkpoint. Include tests when applicable.
-- Structural prep as its own checkpoint/commit before feature work (e.g. Request→ServiceAction, rename, move, extract/split). Litmus: could land alone, tests green, no new product behavior → separate commit. Do not mix with new behavior.
-- After each approved checkpoint: commit that atomic step, then continue. Stop and wait for user evaluation between checkpoints.
-- Save under `ai-agent/implementations/` with descriptive name (`{{date}}{{plan_name}}.md`). No top-level `implementations/`.
+- Investigate: current state + requirements.
+- **MANDATORY FIRST:** Clarify missing/ambiguous. One question at a time; wait answer. Prefer single-select radio + `Other`.
+- **Contract first (AGENTS Pre-impl):** lock req/res vs existing SoT before plan body. Underspecified return -> SoT home; multi-home -> `Option A`/`Option B` + wait. Ban parallel keys. Dump/`generated/response/` = post-shape only.
+- Create plan only after critical clarifications resolved.
+- Homes (host `ai-agent/README.md`):
+  - Active wave handoff -> `ai-agent/plans/YYYYMMDD-<slug>.md`
+  - Decided; impl deferred -> `ai-agent/future-plans/YYYYMMDD-<slug>.md` (locked intent + out-of-scope + why deferred; ban CP/green noise)
+  - Ban `ai-agent/implementations/`; ban top-level `plans/` / `implementations/`
+- Commit: default no. Multi-PR shared SoT -> may commit; delete plan in last PR. Shipped -> delete. Durable locks -> ADR/`docs/shared`.
+- Wave end w/ deferred remainder -> extract slim `future-plans/` file; delete completed plan. `# Status: Completed. To be Deleted.` -> delete; no archive.
+- Checkpoints: one complete feature each = route + Action + tests (atomic-commit). No unrelated actions in one CP. Structural prep = own CP before feature work.
+- After each approved CP: commit that step, then continue. Stop between CPs for user eval.
 - New plan file top headers (before title/body):
   ```
-  Created: YYYY-DD-MM HH:mm
-  Completed Checkpoint: X, YYYY-DD-MM HH:mm
+  Created: YYYY-MM-DD HH:mm
+  Completed Checkpoint: X, YYYY-MM-DD HH:mm
   ```
-  Fill `Created` now; leave `Completed Checkpoint` as `—` until done, then set `X` + completion timestamp.
+  Fill `Created` now; `Completed Checkpoint` = `—` until done.
 - DO NOT update `task.md`.
 - DO NOT change code.

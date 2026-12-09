@@ -17,7 +17,8 @@ disable-model-invocation: true
 
 ## 1. Implement
 
-- Input: latest plan (`ai-agent/implementations/*.md` or provided) + optional checkpoint id/title.
+- Input: latest plan (`ai-agent/plans/*.md` or provided) + optional checkpoint id/title. Deferred lock in `ai-agent/future-plans/` -> promote/copy into `plans/` before coding this wave.
+- No plan, or plan silent on req/res shape: apply AGENTS Pre-impl **before first edit** -- Contract first (SoT home for fields; no parallel layouts); write-path `setRelation`/load when response needs just-persisted relation; Dump once late (`generated/response/` only after shape + targeted tests green; push submodule only if user asks).
 - Before coding: scan scope for similar existing fns/helpers that could absorb the change via refactor (vs new parallel code).
 - If refactor fits: draft short pseudocode of the refactor; ask user approve/deny before writing code. Do not implement until answered.
 - Strict that checkpoint's scope + project conventions only.
@@ -62,7 +63,7 @@ disable-model-invocation: true
 - No scope creep; minimal failure fixes.
 - Use project standard test command family; no skip/substitute.
 - Omit trivial/skippable issues from user report.
-- Return contract: files changed, test + quality-gate commands/results, blockers only. No narrative dump.
+- Return contract: files changed, test + quality-gate commands/results, blockers only. No narrative dump. If `DEV_API_RESPONSE_DUMP` ran -> include exact dump command in summary.
 
 ## Execution venue
 
