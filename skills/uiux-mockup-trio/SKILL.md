@@ -47,30 +47,46 @@ Show only active option panel. Hide others (`hidden` / `display:none`). Switcher
 
 Phase B: remove switcher from main path unless user keeps it.
 
+## Core Principles
+
+- Clarity over cleverness: every element has a purpose; no decorative chrome without job.
+- Consistency builds trust: reuse patterns, colors, components — same action = same appearance; same component = same behaviour.
+- User goals first: design for tasks, not feature inventory.
+- Accessibility is not optional.
+- Validate assumptions early (Decision Gates); Phase A = cheap mock, not a user-research program.
+
 ## UX Rules
 
 - First scan path: F-pattern / top-left -> title -> key status -> primary task -> primary CTA.
-- One primary CTA per view. Verb + object (`Save draft`, `Delete invoice`). No `OK` / `Submit` / icon-only critical actions. Icon+text OK for critical.
+- Visual hierarchy levers (priority): size > color/contrast > position (top-left LTR) > whitespace isolation > type weight.
+- One primary CTA per view. Verb + object, ~2–3 words (`Save draft`, `Delete invoice`). No `OK` / `Submit` / icon-only critical actions. Icon+text OK for critical.
+- Avoid button clusters in one area. Prefer one clear next step; user clicks once and continues (progressive choice), not a wall of peer actions.
 - Destructive/dismissive left; affirmative/progressive right. `Cancel`/`Delete` left; `Save`/`Continue` right. Destructive lower visual weight unless intent is delete.
 - Fewer clicks wins. Extra step only for irreversible / expensive / high-risk.
 - Progressive disclosure for advanced/rare. Do not front-load settings.
-- Hierarchy via heading/spacing/group/contrast — what to read 1st/2nd/3rd explicit.
+- Small amount of additional info -> prefer modal/drawer over navigating to another page. Comprehensive info -> prefer a separate page.
+- Tables/lists: commonly used columns first (name/primary identity leftmost). Action buttons close to the name/primary info — not stranded at far-right of a wide row unless density forces it; keep actions visually tied to the row identity.
+- Navigation: current location clear; position stable across screens; ≤7±2 top-level items; mobile nav targets ≥48px.
 - Scanable: short labels, chunked controls. No wall-of-text forms. No card spam.
-- Empty / loading / error / success present enough to judge recovery.
+- Empty / loading / error / success present enough to judge recovery. Every action needs visible feedback.
 - Forms: external labels, semantic controls, inline field errors, preserve input on fail, safe defaults, required/optional clear.
-- Targets ≥44px. Focus visible. Tab order = visual order. No hover-only meaning.
-- Responsive stacks clean. No horizontal scroll trap on primary tasks.
-- A11y baseline: readable contrast; meaning not color-only; semantic button/input/heading in HTML mock.
+- Interactive elements obvious (affordance). Targets ≥44×44px (nav ≥48 on mobile). Focus visible. Tab order = visual order. No hover-only meaning.
+- Responsive: design so ~375 and desktop both work; stacks clean; no horizontal scroll trap on primary tasks.
+- A11y: text contrast ≥4.5:1 (large text ≥3:1); UI control contrast ≥3:1 vs background; meaning not color-only; proper heading order H1→H2→H3; meaningful alt text; semantic button/input/heading.
 
 ## UI Rules
 
+- Consistent theme across Options A|B|C: same palette, type, radius, elevation, and control chrome. UX structure differs; skin does not drift.
+- Same component design everywhere: one button/input/table/modal pattern reused — do not invent a new control style per option or screen.
+- Buttons: clear action label; states default / hover / active / disabled / loading; shared border radius app-wide.
+- System limits: 8px base grid; body ≥16px; 1–2 typefaces; 1 primary + 1 secondary + neutrals. Embrace whitespace.
+- Start from real/plausible content (reveals layout needs) — not grey wireframe unless user asks wireframe.
 - Coherent type scale, spacing rhythm, alignment — looks designed, not default HTML.
 - Clear visual hierarchy: primary CTA strongest; secondary quieter; destructive distinct but not louder than primary unless delete is the task.
 - Color/surface with purpose (group, state, emphasis). Not decoration for its own sake.
-- Enough realism to sell the experience: plausible copy, spacing, control chrome. Not grey wireframe unless user asks wireframe.
 - Motion none unless clarifies state; if used, subtle + reduced-motion safe.
 - Avoid AI-slop: purple gradient SaaS fog, cream+serif+terracotta, glow soup, pill-stat strips, cards-everywhere — unless brand mandates.
-- Reuse product tokens/type only if near-free. Never block Phase A on setup; invent a tight temporary palette/type if needed.
+- Reuse product tokens/type only if near-free. Never block Phase A on setup; invent a tight temporary palette/type if needed. Before emit: hierarchy clear, spacing/align consistent, WCAG AA contrast, interactive obvious, states covered, matches system.
 
 ## Decision Gates
 
