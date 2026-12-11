@@ -21,13 +21,14 @@ Cheap UX+UI trio -> user pick -> rebuild only after explicit confirm. UX first; 
 
 Cheapest **tooling** that still looks good:
 
-1. Prefer single static `.html` + inline CSS. No build / install / new deps.
-2. Throwaway in-app route/file only if standalone HTML hides density, nav, or responsive reality.
-3. Fake/static data. No real mutations.
-4. Desktop + ~375 width: flow + visual quality both judgeable. Cheap = no framework/setup — not “skip craft.”
-5. Label `Option A|B|C — <one-line UX bet>`.
-6. Mandatory **Switcher** (see below). One HTML file preferred: three panels, one visible.
-7. Never bootstrap framework, design system install, component lib, animation pkg, image-gen, or canvas-first deliverable.
+1. If the project already has a stories design setup (e.g. `*.story.vue` / stories UI), use that instead of creating an HTML file. Put Options A|B|C there; keep the switcher behavior (or stories’ native variant switch if it already covers A|B|C).
+2. Else prefer single static `.html` + inline CSS. No build / install / new deps.
+3. Throwaway in-app route/file only if standalone HTML hides density, nav, or responsive reality — and stories design is absent.
+4. Fake/static data. No real mutations.
+5. Desktop + ~375 width: flow + visual quality both judgeable. Cheap = no framework/setup — not “skip craft.”
+6. Label `Option A|B|C — <one-line UX bet>`.
+7. Mandatory **Switcher** (see below). One deliverable preferred: three panels, one visible (stories file or one HTML).
+8. Never bootstrap framework, design system install, component lib, animation pkg, image-gen, or canvas-first deliverable. Reusing an existing project stories setup is allowed; inventing a new one is not.
 
 ## Switcher
 
@@ -110,8 +111,9 @@ Phase B: remove switcher from main path unless user keeps it.
 ### Option C — ...
 
 ## Mock
-Open: <file path or URL incl. ?v= or #>
-Switcher: bottom bar — prev/next + A|B|C + keyboard ←/→
+Open: <stories path/URL or HTML path/URL incl. ?v= or #>
+Medium: stories | html
+Switcher: bottom bar — prev/next + A|B|C + keyboard ←/→ (or stories-native equivalent)
 
 ## Pick
 Reply with A / B / C / hybrid. No rebuild until explicit confirm.
