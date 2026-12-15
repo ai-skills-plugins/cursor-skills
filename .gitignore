@@ -71,3 +71,58 @@ pstack-models.mdc
 !.cursor-plugin/**
 skills/sysref-staging-ssh/
 trade-*
+
+# >>> GROK: system defaults / runtime (do not track) >>>
+bundled/
+docs/
+managed-skills/
+CHANGELOG.md
+CHANGELOG.json
+tip_cursor.json
+auth.json
+auth.json.*
+agent-host/
+agent-host-daemon/
+agent-host-version.json
+runtime/
+marketplace-cache/
+build-desktop/
+sessions/
+logs/
+memtrace/
+process-records/
+dashboard/
+downloads/
+bin/
+ai-tracking/
+active_sessions.json
+active_sessions.lock
+agent_id
+slash-mru.json
+sign-in-page.json
+unified-install-*
+worktrees.db
+last-copy.txt
+managed_config.lock
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+*.lock
+*.pem
+*.key
+.env
+.env.*
+node_modules/
+.DS_Store
+*.log
+*.pyc
+__pycache__/
+# <<< GROK: system defaults / runtime <<<
+
+# Grok memory stays local (personal / churny)
+memory-v2/
+
+# >>> GROK: user-edited paths (track these) >>>
+!config.toml
+# <<< GROK: user-edited paths <<<

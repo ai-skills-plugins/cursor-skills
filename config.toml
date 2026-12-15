@@ -1,0 +1,4 @@
+disabled_mcp_servers = ["mcpcodeserver"]
+
+[models]
+default = "default"
