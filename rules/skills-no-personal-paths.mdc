@@ -1,0 +1,8 @@
+---
+description: No personal/machine-local paths in skills or shared scripts
+alwaysApply: true
+---
+
+# Skills & shared agent scripts
+
+- Skills and scripts must work for every team member without editing someone else’s filesystem layout.

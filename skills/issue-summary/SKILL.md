@@ -1,7 +1,6 @@
 ---
 name: issue-summary
 description: Summarise issue encountered, root cause, solution, commands used from the current chat/session. Use when user says summarise issue, write up fix, postmortem, runbook, "what did we do", "recap commands", or asks for issue+solution+commands note.
-disable-model-invocation: true
 ---
 
 Recap session -> terse issue/solution/commands note. Only what happened. No invention.

@@ -126,3 +126,5 @@ memory-v2/
 # >>> GROK: user-edited paths (track these) >>>
 !config.toml
 # <<< GROK: user-edited paths <<<
+
+*.pyc

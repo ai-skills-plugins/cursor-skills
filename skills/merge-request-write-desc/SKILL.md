@@ -1,12 +1,12 @@
 ---
 name: merge-request-write-desc
-description: Generate a concise merge request description from staged changes. Use when drafting an MR/PR description, summarizing branch changes vs. base, or when the user says create pr / pr (creates the PR via yp-forgejo MCP).
+description: Generate a concise merge request description from staged changes. Use when drafting an MR/PR description, summarizing branch changes vs. base, or when the user says create pr / pr (creates the PR via yp-forgejo skill).
 disable-model-invocation: true
 ---
 
 ## Output
 
-- Prompt contains `pr` (case-insensitive): **do not** write an MR markdown file; pass body inline to yp-forgejo `create_pull_request`
+- Prompt contains `pr` (case-insensitive): **do not** write an MR markdown file; pass body inline to yp-forgejo `create`
 - Otherwise: save to `./ai-agent/merge-requests/<YYYYMMDD>-<HHmmss>-<current-branch-name>.md`
 
 ## Workflow
@@ -19,13 +19,18 @@ disable-model-invocation: true
 - **Create PR** only if prompt contains `create pr` or `pr` (case-insensitive):
   - Title = **Git commit title** value
   - Push branch first
-  - Resolve `owner` / `repo` from Forgejo remote (usually `origin` via `git remote get-url`):
-    - SSH `git@<host>:<owner>/<repo>.git`
-    - HTTPS `https://<host>/<owner>/<repo>.git`
-  - Call MCP `user-yp-forgejo` → `create_pull_request` with:
-    - `owner`, `repo`, `title`, `head` = current branch, `body` = full MR markdown
-    - `base` = `v3` when current branch ≠ `v3`; otherwise the repo’s default merge base / upstream target used for the diff
-  - On failure: report tool error; no blind retry
+  - Read and follow the `yp-forgejo` skill; create via:
+
+```bash
+python3 ~/.cursor/skills/yp-forgejo/scripts/forgejo_pr.py create \
+  --from-git \
+  --title "<Git commit title>" \
+  --head "$(git branch --show-current)" \
+  --base "<v3 when current ≠ v3; else diff base>" \
+  --body "<full MR markdown>"
+```
+
+  - On failure: report CLI stderr; no blind retry
   - On success: use returned `html_url` (or build `https://<host>/<owner>/<repo>/pulls/<number>` from remote + PR number)
   - **PR URL (non-negotiable):**
     - Final reply MUST open with the full absolute PR URL on its own first line (e.g. `https://code.vilor.com/owner/repo/pulls/631`).
